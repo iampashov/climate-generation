@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climate Generation · Team Dissemination Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Special+Elite&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1b6b2b;--green2:#124d1f;--navy:#1f2a7a;--paper:#e9e3d2;--tape:#c9ba8c;--cream:#f6f2e8;--ink:#1c2a1e;--mut:#6c7368;--line:#ddd6c4}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:#fff url('ripple.jpg') center/cover fixed no-repeat;color:var(--ink);font-family:'Nunito','Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.45}
+.head{padding:26px 0 10px;position:relative}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.paper{position:relative;background:var(--paper) url('paper.jpg');background-size:420px;border-radius:6px;padding:34px 28px 28px;box-shadow:0 14px 40px rgba(0,0,0,.14);clip-path:polygon(0 2%,3% 0,9% 1.5%,18% 0,30% 1%,42% 0,55% 1.5%,66% 0,78% 1%,90% 0,100% 1.5%,100% 98%,94% 100%,84% 98.5%,72% 100%,60% 98.5%,48% 100%,36% 99%,24% 100%,12% 98.5%,0 100%)}
+.tape{position:absolute;width:130px;height:26px;background:var(--tape);opacity:.75;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tape.tl{left:-26px;top:22px;transform:rotate(-35deg)}.tape.tr{right:20px;top:-10px;transform:rotate(8deg);width:100px}.tape.g{background:#2f8a3f;opacity:.6}
+.kicker{font-family:'Special Elite',monospace;font-size:13px;letter-spacing:.04em;color:var(--green);margin:0 0 6px}
+h1{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(34px,7vw,58px);line-height:.98;margin:0 0 10px;text-transform:uppercase;color:var(--green)}
+h1 em{font-style:normal;color:var(--navy)}
+.lead{max-width:640px;color:#3f473f;font-size:14px}
+.disc{display:none}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:18px;background:#fff;color:var(--ink);padding:14px 16px;border-radius:6px;border:1px solid var(--line)}
+.who .full{grid-column:1/-1}
+.l{font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.06em;color:var(--mut)}
+.who input,.who select{width:100%;border:0;border-bottom:2px solid var(--green);background:transparent;font:inherit;font-weight:700;font-size:16px;color:var(--green);padding:4px 0;outline:none}
+.who select{border:1.5px solid var(--green);border-radius:6px;padding:8px 10px;background:#fff}
+h2{font-family:'Lilita One',sans-serif;font-weight:400;font-size:28px;margin:34px 0 6px;line-height:1.05;color:var(--green);text-transform:uppercase}
+h2 em{font-style:normal;color:var(--navy)}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.card{background:#fff url('paper.jpg');background-size:420px;border:1px solid var(--line);border-radius:8px;padding:18px 18px 14px;margin:0 0 14px;break-inside:avoid;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--acc,var(--green))}
+.card .n{font-family:'Special Elite',monospace;font-size:12px;color:#fff;background:var(--acc,var(--green));border-radius:4px;padding:4px 10px;display:inline-block;margin-right:8px}
+.card h3{font-family:'Lilita One',sans-serif;font-weight:400;font-size:20px;margin:0 0 2px;display:inline;color:var(--green);text-transform:uppercase}
+.card.opt{opacity:.92}
+.lab{font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.04em;color:var(--mut);margin:10px 0 4px}
+.f{display:block;width:100%;border:1.5px dashed #b9b08f;border-radius:6px;padding:8px 10px;font:inherit;font-size:14px;background:#fffdf7;outline:none;min-height:40px;white-space:pre-wrap}
+.f:focus{border-style:solid;border-color:var(--green)}.f:empty::before{content:attr(data-ph);color:#a0a08f}
+.sel,.mon,.num{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--green);border-radius:6px;background:#fff;color:var(--green)}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:4px}
+.chk label{display:flex;gap:8px;align-items:flex-start;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer}
+.chk input{margin-top:3px;accent-color:var(--green)}
+.bar{position:sticky;bottom:0;background:var(--green2);color:#fff;padding:12px 16px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:30px;z-index:5}
+.btn{font:inherit;font-weight:800;font-size:15px;padding:12px 20px;border-radius:6px;border:0;cursor:pointer;background:#f2d98a;color:var(--green2)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #fff}
+.saved{font-family:'Special Elite',monospace;font-size:11px;color:#f2d98a}
+.foot{text-align:center;font-size:11px;color:var(--mut);padding:18px 16px 30px;line-height:1.5}
+.hint a{color:var(--navy);font-weight:700}
+@media(max-width:600px){.who,.chk{grid-template-columns:1fr}.paper{padding:26px 18px 22px}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;font-size:12px}.head{padding:0}.paper{clip-path:none;box-shadow:none;padding:16px 18px}.tape{display:none}h2,.sub{break-after:avoid}.bar,.hint{display:none!important}
+ .card{box-shadow:none;margin-bottom:6px;padding:8px 10px 6px;break-inside:avoid}.card.opt.empty{display:none}.f{min-height:19px;border-style:solid;background:#fff;padding:5px 8px;font-size:11.5px}.f:empty::before{content:""}.lab{margin:6px 0 2px}
+ h1{font-size:30px}h2{font-size:19px;margin:11px 0 2px}.sub{font-size:11px;margin-bottom:8px}.lead{font-size:11px}.who{padding:8px 12px;margin-top:10px;gap:6px 14px}.who input,.who select{font-size:13px;border-color:#b9b08f;-webkit-appearance:none;appearance:none}
+ .sel,.mon,.num{padding:5px 8px;font-size:11.5px;border:1px solid #b9b08f;-webkit-appearance:none;appearance:none}.chk label{padding:4px 8px;font-size:11px}.foot{display:none}.disc{display:block;font-size:8.5px;color:#3f473f;margin-top:8px;max-width:640px;line-height:1.4}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<div class="head"><div class="wrap"><div class="paper"><span class="tape tl g"></span><span class="tape tr"></span>
+<p class="kicker">Climate Generation: Young People for a Green Europe · Erasmus+ Youth Exchange · Berlin 2026</p>
+<h1>Team <em>Dissemination</em> Plan</h1>
+<p class="lead">How our national team brings Climate Generation home: who we tell about the exchange, our Green Action Plan and the Green Action Toolkit, where, when and how we prove it. One plan per team. It saves itself on this device; download it as a PDF when it is complete.</p>
+<div class="disc">Climate Generation: Young People for a Green Europe · Erasmus+ KA152-YOU Youth Exchange · Falken Bildungs- und Freizeitwerk Hagen e.V. · Co-funded by the European Union. Views and opinions expressed are those of the author(s) only and do not necessarily reflect those of the European Union or EACEA.</div>
+<div class="who">
+<div><div class="l">Country</div><select data-key="country"><option value="">Choose...</option><option>Germany</option><option>Slovakia</option><option>Czechia</option><option>Spain</option><option>Poland</option><option>Bulgaria</option><option>Türkiye</option></select></div>
+<div><div class="l">Sending organisation</div><input data-key="org" placeholder="Our organisation"></div>
+<div><div class="l">Group leader</div><input data-key="leader" placeholder="Name"></div>
+<div><div class="l">Team members</div><input data-key="members" placeholder="First names of the six participants"></div>
+</div></div></div></div>
+<div class="wrap">
+<h2>Our <em>Green Action Plan</em></h2><p class="sub">The initiative our team will implement within three months of returning home, in two sentences, so that every dissemination activity can point to it.</p>
+<div class="card" style="--acc:var(--navy)"><div class="lab">Our Green Action Plan in two sentences</div><div class="f" contenteditable="true" data-key="gap" data-ph="For example: a repair café at our school, a community garden, an awareness campaign, a plastic-free event series..."></div><div class="lab">First step and date</div><div class="f" contenteditable="true" data-key="gap_first" data-ph="The first step, scheduled within two weeks of returning home..."></div></div>
+<h2>Dissemination <em>activities</em></h2><p class="sub">At least one activity; three if you can. Keep the options realistic: what the team will really do, when, and who is responsible.</p>
+<div class="card" style="--acc:var(--green)" data-act="1"><span class="n">Activity 1</span><h3>Dissemination</h3>
+<div class="lab">Type of dissemination</div><select class="sel" data-key="d1_type"><option value="">Choose the type of dissemination...</option><option>Every participant will post on social media</option><option>Presentation in front of a group of young people</option><option>Replication of an activity from the project with a group of young people</option><option>Local dissemination event with the community</option><option>Webinar</option><option>Blog article or newsletter</option><option>Presentation to colleagues in our organisation</option></select>
+<div class="lab">Where, or on which platform</div><div class="f" contenteditable="true" data-key="d1_where" data-ph="The city, the youth centre, the school, or the platform..."></div>
+<div class="lab">The structure of the activity</div><div class="f" contenteditable="true" data-key="d1_structure" data-ph="What happens, step by step: who takes part, what you show, what they do, how long it takes..."></div>
+<div class="lab">When it will take place (month and year)</div><input type="month" class="mon" data-key="d1_when" min="2026-12" max="2027-12">
+<div class="lab">Responsible team members</div><div class="f" contenteditable="true" data-key="d1_who" data-ph="Who in the team is responsible, and who helps..."></div>
+<div class="lab">How many people we expect to reach</div><div class="f" contenteditable="true" data-key="d1_reach" data-ph="Followers, participants, readers, colleagues..."></div>
+<div class="lab">Evidence we will collect</div><div class="f" contenteditable="true" data-key="d1_proof" data-ph="A link, photos, a short report, the number of people reached, sent to the group leader and the coordinator..."></div>
+</div><div class="card opt" style="--acc:var(--navy)" data-act="2"><span class="n">Activity 2</span><h3>Optional</h3>
+<div class="lab">Type of dissemination</div><select class="sel" data-key="d2_type"><option value="">Choose the type of dissemination...</option><option>Every participant will post on social media</option><option>Presentation in front of a group of young people</option><option>Replication of an activity from the project with a group of young people</option><option>Local dissemination event with the community</option><option>Webinar</option><option>Blog article or newsletter</option><option>Presentation to colleagues in our organisation</option></select>
+<div class="lab">Where, or on which platform</div><div class="f" contenteditable="true" data-key="d2_where" data-ph="The city, the youth centre, the school, or the platform..."></div>
+<div class="lab">The structure of the activity</div><div class="f" contenteditable="true" data-key="d2_structure" data-ph="What happens, step by step: who takes part, what you show, what they do, how long it takes..."></div>
+<div class="lab">When it will take place (month and year)</div><input type="month" class="mon" data-key="d2_when" min="2026-12" max="2027-12">
+<div class="lab">Responsible team members</div><div class="f" contenteditable="true" data-key="d2_who" data-ph="Who in the team is responsible, and who helps..."></div>
+<div class="lab">How many people we expect to reach</div><div class="f" contenteditable="true" data-key="d2_reach" data-ph="Followers, participants, readers, colleagues..."></div>
+<div class="lab">Evidence we will collect</div><div class="f" contenteditable="true" data-key="d2_proof" data-ph="A link, photos, a short report, the number of people reached, sent to the group leader and the coordinator..."></div>
+</div><div class="card opt" style="--acc:#2e8b3d" data-act="3"><span class="n">Activity 3</span><h3>Optional</h3>
+<div class="lab">Type of dissemination</div><select class="sel" data-key="d3_type"><option value="">Choose the type of dissemination...</option><option>Every participant will post on social media</option><option>Presentation in front of a group of young people</option><option>Replication of an activity from the project with a group of young people</option><option>Local dissemination event with the community</option><option>Webinar</option><option>Blog article or newsletter</option><option>Presentation to colleagues in our organisation</option></select>
+<div class="lab">Where, or on which platform</div><div class="f" contenteditable="true" data-key="d3_where" data-ph="The city, the youth centre, the school, or the platform..."></div>
+<div class="lab">The structure of the activity</div><div class="f" contenteditable="true" data-key="d3_structure" data-ph="What happens, step by step: who takes part, what you show, what they do, how long it takes..."></div>
+<div class="lab">When it will take place (month and year)</div><input type="month" class="mon" data-key="d3_when" min="2026-12" max="2027-12">
+<div class="lab">Responsible team members</div><div class="f" contenteditable="true" data-key="d3_who" data-ph="Who in the team is responsible, and who helps..."></div>
+<div class="lab">How many people we expect to reach</div><div class="f" contenteditable="true" data-key="d3_reach" data-ph="Followers, participants, readers, colleagues..."></div>
+<div class="lab">Evidence we will collect</div><div class="f" contenteditable="true" data-key="d3_proof" data-ph="A link, photos, a short report, the number of people reached, sent to the group leader and the coordinator..."></div>
+</div>
+<h2>Channels and <em>evidence</em></h2><p class="sub">Where the team will post and whom it will inform, and what it sends back to the coordinator.</p>
+<div class="card" style="--acc:var(--navy)"><div class="lab">Channels we will use</div><div class="chk"><label><input type="checkbox" data-key="ch_0"> Instagram</label><label><input type="checkbox" data-key="ch_1"> TikTok</label><label><input type="checkbox" data-key="ch_2"> Facebook</label><label><input type="checkbox" data-key="ch_3"> YouTube</label><label><input type="checkbox" data-key="ch_4"> LinkedIn</label><label><input type="checkbox" data-key="ch_5"> Website of our organisation</label><label><input type="checkbox" data-key="ch_6"> Local newspaper or radio</label><label><input type="checkbox" data-key="ch_7"> School or university</label><label><input type="checkbox" data-key="ch_8"> Youth centre</label><label><input type="checkbox" data-key="ch_9"> Municipality</label></div>
+<div class="lab">Hashtags and accounts to tag</div><div class="f" contenteditable="true" data-key="tags" data-ph="#ClimateGeneration #ErasmusPlus and the tags of our organisation and of FBF Hagen..."></div>
+<div class="lab">How and when we send the evidence</div><div class="f" contenteditable="true" data-key="evidence" data-ph="Links to the posts, photos of the events, a short report with the number of people reached, sent by ... to ..."></div>
+<div class="lab">What we need to make it happen</div><div class="f" contenteditable="true" data-key="needs" data-ph="Support from our organisation, a room, a budget, a template, help from the coordinator..."></div></div>
+<p class="hint sub">The plan stays on this device only. Download the PDF and upload it to the <a href="https://drive.google.com/drive/folders/1NcbKZbtE5YRKoi22RsxSSot7P309MR1q" target="_blank" rel="noopener">Green Action Plans folder</a> of the project, or send it to your group leader.</p>
+</div>
+<div class="bar"><button class="btn" onclick="dl()">Download as PDF</button><button class="btn ghost" onclick="clr()">Clear plan</button><span class="saved" id="sv">saved</span></div>
+<div class="foot">Climate Generation: Young People for a Green Europe · Erasmus+ KA152-YOU Youth Exchange · Falken Bildungs- und Freizeitwerk Hagen e.V.<br>Co-funded by the European Union. Views and opinions expressed are those of the author(s) only and do not necessarily reflect those of the European Union or EACEA.</div>
+<script>
+const K='cg_team_dissemination';let D={};try{D=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(D));document.getElementById('sv').textContent='saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){document.getElementById('sv').textContent='could not save (storage full)'}}
+document.querySelectorAll('[contenteditable]').forEach(el=>{const k=el.dataset.key;if(D[k])el.textContent=D[k];el.oninput=()=>{D[k]=el.textContent;save();mark()}});
+document.querySelectorAll('input[data-key],select[data-key]').forEach(el=>{const k=el.dataset.key;if(el.type==='checkbox'){el.checked=!!D[k];el.onchange=()=>{D[k]=el.checked;save()}}else{if(D[k])el.value=D[k];el.oninput=el.onchange=()=>{D[k]=el.value;save();mark()}}});
+function mark(){document.querySelectorAll('.card.opt').forEach(c=>{const i=c.dataset.act;const used=['type','where','structure','when','who','reach','proof'].some(s=>D['d'+i+'_'+s]);c.classList.toggle('empty',!used)})}
+mark();
+function dl(){document.title='Climate Generation - Team Dissemination Plan - '+(D.country||'team');window.print()}
+function clr(){if(confirm('Delete the whole plan on this device?')){D={};localStorage.removeItem(K);location.reload()}}
+</script></body></html>
