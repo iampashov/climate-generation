@@ -226,6 +226,14 @@ body.editing .testi-card .photo-frame.testi-photo{cursor:pointer}
 .wall-item img{width:100%;height:100%;object-fit:cover;display:block}
 .remove-btn,.slot-remove{position:absolute;top:6px;right:6px;width:26px;height:26px;border:none;border-radius:50%;background:rgba(220,38,38,.95);color:#fff;font-size:12px;cursor:pointer;display:none;z-index:4;align-items:center;justify-content:center}
 body.editing .remove-btn,body.editing .slot-remove{display:flex}
+.slot-fit{position:absolute;top:6px;right:38px;width:26px;height:26px;border:none;border-radius:50%;background:rgba(27,107,43,.95);color:#fff;font-size:13px;cursor:pointer;display:none;z-index:4;align-items:center;justify-content:center}
+body.editing .slot-fit{display:flex}
+.fitting{cursor:grab;outline:3px solid #f2d98a;outline-offset:-3px}.fitting img{cursor:grab}
+.fit-panel{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));background:rgba(18,77,31,.96);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;z-index:950;font-size:13px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.fit-panel input[type=range]{flex:1 1 140px;accent-color:#f2d98a;min-width:120px}.fit-panel .sp{flex:1 1 100%;font-size:11.5px;opacity:.85}
+.fit-panel button{font:inherit;font-weight:700;font-size:12px;border:0;border-radius:6px;padding:5px 9px;cursor:pointer;background:#f2d98a;color:#124d1f}
+.fit-panel button.g{background:transparent;color:#fff;border:1px solid #fff}
+.fit-panel .hint{font-size:10.5px;opacity:.85;white-space:nowrap}
 #wall-empty{display:none;text-align:center;color:var(--muted);padding:40px;border:1.5px dashed #B8C6E6;border-radius:16px;margin-top:40px}
 .gallery-actions{text-align:center;margin-top:30px}
 #add-photo-btn{display:none;font-weight:700;background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;border:none;padding:14px 28px;border-radius:12px;font-size:15px;cursor:pointer;box-shadow:0 12px 26px rgba(30,86,217,.28);font-family:inherit}
@@ -687,12 +695,26 @@ function assignKeys(){
   editableSelectors.forEach((sel,si)=>document.querySelectorAll(sel).forEach((el,ei)=>{if(!el.hasAttribute('data-ckey'))el.setAttribute('data-ckey','t_'+si+'_'+ei);}));
   document.querySelectorAll(imageSelectors).forEach((el,i)=>{if(!el.hasAttribute('data-ckey'))el.setAttribute('data-ckey','img_'+i);});
 }
+let fits={};
+function applyFit(slot){const img=slot.querySelector('img');if(!img)return;const key=slot.getAttribute('data-ckey');const f=(key&&fits[key])||{s:1,x:50,y:50};img.style.objectPosition=f.x+'% '+f.y+'%';img.style.transformOrigin=f.x+'% '+f.y+'%';img.style.transform='scale('+f.s+')';}
+function openFit(slot){if(!editMode)return;const key=slot.getAttribute('data-ckey');if(!key||slot.querySelector('.fit-panel'))return;const img=slot.querySelector('img');if(!img)return;const start=Object.assign({s:1,x:50,y:50},fits[key]||{});let f=Object.assign({},start);slot.classList.add('fitting');
+  const p=document.createElement('div');p.className='fit-panel';p.innerHTML='<span class="sp">Adjusting the photo: zoom with the slider, drag the photo to move it, then Save.</span><span class="hint">Zoom</span><input type="range" min="1" max="3" step="0.02" value="'+f.s+'"><button type="button" class="g" data-a="reset">Reset</button><button type="button" class="g" data-a="cancel">Cancel</button><button type="button" data-a="save">Save</button>';document.body.appendChild(p);
+  const rng=p.querySelector('input');const paint=()=>{fits[key]=f;applyFit(slot);};rng.oninput=()=>{f.s=parseFloat(rng.value);paint();};
+  let drag=null;const down=e=>{if(e.target.closest('.fit-panel')||e.target.closest('button'))return;e.preventDefault();e.stopPropagation();const pt=e.touches?e.touches[0]:e;drag={x:pt.clientX,y:pt.clientY,fx:f.x,fy:f.y};};
+  const move=e=>{if(!drag)return;const pt=e.touches?e.touches[0]:e;const r=slot.getBoundingClientRect();f.x=Math.max(0,Math.min(100,drag.fx-(pt.clientX-drag.x)/r.width*100/f.s));f.y=Math.max(0,Math.min(100,drag.fy-(pt.clientY-drag.y)/r.height*100/f.s));paint();};const up=()=>{drag=null;};
+  slot.addEventListener('mousedown',down,true);slot.addEventListener('touchstart',down,{passive:false,capture:true});window.addEventListener('mousemove',move);window.addEventListener('touchmove',move,{passive:true});window.addEventListener('mouseup',up);window.addEventListener('touchend',up);
+  const stopClick=e=>{e.stopPropagation();};slot.addEventListener('click',stopClick,true);
+  const close=()=>{slot.removeEventListener('mousedown',down,true);slot.removeEventListener('touchstart',down,true);window.removeEventListener('mousemove',move);window.removeEventListener('touchmove',move);window.removeEventListener('mouseup',up);window.removeEventListener('touchend',up);slot.removeEventListener('click',stopClick,true);p.remove();slot.classList.remove('fitting');};
+  p.querySelectorAll('button').forEach(b=>b.addEventListener('click',async e=>{e.stopPropagation();const a=b.dataset.a;if(a==='reset'){f={s:1,x:50,y:50};rng.value=1;paint();return;}if(a==='cancel'){fits[key]=start;applyFit(slot);close();return;}setStatus('Saving…');const ok=await sbUpsert('fit_'+key,'text',JSON.stringify(f));close();flash(ok?'Photo adjusted ✓':'Save failed',2000);setStatus(IDLE);}));
+  p.addEventListener('click',e=>e.stopPropagation());}
 function renderImage(slot,url){
   if(slot._ph===undefined)slot._ph=slot.innerHTML;
   slot.innerHTML='';const img=document.createElement('img');img.src=url;img.alt='Photo';img.onerror=()=>healImage(slot,img,url);slot.appendChild(img);
   slot.style.border='none';slot.style.padding='0';
   const rb=document.createElement('button');rb.className='slot-remove';rb.type='button';rb.innerHTML='&#x2716;';rb.title='Remove photo';
   rb.addEventListener('click',e=>{e.stopPropagation();removeSlotImage(slot);});slot.appendChild(rb);
+  const fb=document.createElement('button');fb.className='slot-fit';fb.type='button';fb.innerHTML='&#x2922;';fb.title='Zoom and move the photo';fb.addEventListener('click',e=>{e.stopPropagation();openFit(slot);});slot.appendChild(fb);
+  applyFit(slot);
 }
 function clearImageUI(slot){slot.innerHTML=(slot._ph!==undefined?slot._ph:'');slot.style.border='';slot.style.padding='';}
 async function sbDeleteRow(key){try{await fetch(SB_URL+'/rest/v1/content?key=eq.'+encodeURIComponent(KP+key),{method:'DELETE',headers:SB_HEADERS});}catch(e){}}
@@ -812,6 +834,7 @@ async function loadContent(){
   assignKeys();
   try{const r=await fetch(SB_URL+'/rest/v1/content?select=key,type,value&key=like.'+KP+'*&order=key.asc',{headers:SB_HEADERS});if(!r.ok)return;const rows=await r.json();const map={};
     rows.forEach(x=>{if(x.key&&x.key.indexOf(KP)===0)map[x.key.slice(KP.length)]=x;});
+    rows.filter(x=>x.key.indexOf(KP+'fit_')===0).forEach(x=>{try{fits[x.key.slice(KP.length+4)]=JSON.parse(x.value);}catch(e){}});
     document.querySelectorAll('[data-ckey]').forEach(el=>{const x=map[el.getAttribute('data-ckey')];if(!x)return;if(x.type==='text')el.innerHTML=x.value;else if(x.type==='image'&&x.value)renderImage(el,x.value);});
     renderWall(rows.filter(x=>x.type==='wall'&&x.value).map(x=>({key:x.key.slice(KP.length),value:x.value})));
     renderOpp(rows.filter(x=>x.type==='opp'&&x.value).map(x=>({key:x.key.slice(KP.length),value:x.value})));
